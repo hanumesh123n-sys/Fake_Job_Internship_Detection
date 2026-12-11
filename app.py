@@ -4,6 +4,8 @@ import auth
 import pandas as pd
 import re
 import os
+if "user" not in st.session_state:
+    st.session_state.user = None
 from xml.sax.saxutils import escape
 from io import BytesIO
 from reportlab.lib.pagesizes import A4
@@ -263,25 +265,21 @@ if st.session_state.user is None:
 
     st.stop()
 
+# LOGGED-IN USER DETAILS
+if st.session_state.user is not None:
 
-# ==================================================
-# LOGOUT
-# ==================================================
+    st.sidebar.write(
+        "Logged in as: " + st.session_state.user["username"]
+    )
 
-st.sidebar.write(
-    "Logged in as: "
-    + st.session_state.user["username"]
-)
+    st.sidebar.write(
+        "Role: " + st.session_state.user["role"].upper()
+    )
 
-st.sidebar.write(
-    "Role: "
-    + st.session_state.user["role"].upper()
-)
+    if st.sidebar.button("Logout"):
+        st.session_state.user = None
+        st.rerun()
 
-if st.sidebar.button("Logout"):
-
-    st.session_state.user = None
-    st.rerun()
 
 # ==================================================
 # TESSERACT OCR CONFIGURATION
